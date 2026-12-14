@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="dashboard-header">
+        <div>
+            <h1>Student Profile</h1>
+            <p>Complete Student Information</p>
+        </div>
+
+        <div class="header-icon">🎓</div>
+    </div>
+
+    <div class="student-profile-card">
+
+        <div class="profile-icon">👨‍🎓</div>
+
+        <h2>{{ student.name }}</h2>
+
+        <p>Student ID: #{{ student.student_id }}</p>
+
+        <div class="profile-details">
+
+            <div class="profile-detail">
+                <strong>Course</strong>
+                <span>{{ student.course }}</span>
+            </div>
+
+            <div class="profile-detail">
+                <strong>Semester</strong>
+                <span>{{ student.semester }}</span>
+            </div>
+
+            <div class="profile-detail">
+                <strong>Email Address</strong>
+                <span>{{ student.email or 'Not Provided' }}</span>
+            </div>
+
+        </div>
+
+<!-- Academic Performance Summary -->
+
+<h2 class="section-title">Academic Summary</h2>
+
+<div class="profile-details">
+
+    <div class="profile-detail">
+        <strong>Total Attendance Days</strong>
+        <span>{{ total_days }}</span>
+    </div>
+
+    <div class="profile-detail">
+        <strong>Present Days</strong>
+        <span>{{ present_days }}</span>
+    </div>
+
+    <div class="profile-detail">
+        <strong>Attendance Percentage</strong>
+        <span>{{ attendance_percentage }}%</span>
+    </div>
+
+    <div class="profile-detail">
+        <strong>Marks Percentage</strong>
+        <span>{{ marks_percentage }}%</span>
+    </div>
+
+</div>
+
+<!-- Performance Progress -->
+
+<div class="performance-section">
+
+    <h2 class="section-title">Performance Overview</h2>
+
+    <div class="performance-item">
+        <div class="performance-label">
+            <strong>Attendance</strong>
+            <span>{{ attendance_percentage }}%</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill attendance-progress"
+                 style="width: {{ attendance_percentage }}%">
+            </div>
+        </div>
+    </div>
+
+    <div class="performance-item">
+        <div class="performance-label">
+            <strong>Marks</strong>
+            <span>{{ marks_percentage }}%</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill marks-progress"
+                 style="width: {{ marks_percentage }}%">
+            </div>
+        </div>
+    </div>
+
+</div>
+
+        <div class="profile-actions">
+
+            <a href="{{ url_for('edit_student', student_id=student.student_id) }}">
+                Edit Student
+            </a>
+
+            <a href="{{ url_for('index') }}">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

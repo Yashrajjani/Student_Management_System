@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="dashboard">
+    
+       
+<!-- Dashboard Header -->
+<div class="dashboard-header">
+    <div>
+        <h1>Student Management System</h1>
+        <p>Dashboard Overview</p>
+    </div>
+
+    <div class="header-icon">🎓</div>
+</div>
+
+
+
+
+<!-- Dashboard Statistics -->
+<div class="stats-container">
+
+    <!-- Students Card -->
+    <div class="stat-card students-card">
+
+        <div class="stat-heading">
+            <span>👨‍🎓</span>
+            <span>STUDENTS</span>
+        </div>
+
+        <h2 class="counter"
+            data-target="{{ total_students }}">0</h2>
+
+        <p>Registered Students</p>
+
+    </div>
+
+    <!-- Subjects Card -->
+    <div class="stat-card subjects-card">
+
+        <div class="stat-heading">
+            <span>📚</span>
+            <span>SUBJECTS</span>
+        </div>
+
+        <h2 class="counter"
+            data-target="{{ total_subjects }}">0</h2>
+
+        <p>Available Subjects</p>
+
+    </div>
+
+    <!-- Attendance Card -->
+    <div class="stat-card attendance-card">
+
+        <div class="stat-heading">
+            <span>📅</span>
+            <span>ATTENDANCE</span>
+        </div>
+
+        <h2>{{ average_attendance }}%</h2>
+
+        <p>Overall Attendance</p>
+
+        <div class="progress-track">
+            <div class="progress-fill attendance-progress"
+                 style="width: {{ average_attendance }}%">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Marks Card -->
+    <div class="stat-card marks-card">
+
+        <div class="stat-heading">
+            <span>📊</span>
+            <span>PERFORMANCE</span>
+        </div>
+
+        <h2>{{ average_marks }}%</h2>
+
+        <p>Average Marks</p>
+
+        <div class="progress-track">
+            <div class="progress-fill marks-progress"
+                 style="width: {{ average_marks }}%">
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+     
+
+
+
+
+<!-- Recent Students -->
+<div class="recent-section">
+
+    <h2 class="section-title">Recently Added Students</h2>
+
+    <div class="recent-students">
+
+        {% for student in recent_students %}
+
+        <div class="recent-student-card">
+            <div>
+                <h3>{{ student.name }}</h3>
+                <p>{{ student.course }} | Semester {{ student.semester }}</p>
+            </div>
+
+            <span>#{{ student.student_id }}</span>
+        </div>
+
+        {% else %}
+
+        <p>No students added yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+  
+<!-- Quick Actions -->
+<div class="quick-actions-section">
+
+    <h2 class="section-title">Quick Actions</h2>
+
+    <div class="quick-actions">
+
+        <a href="#add-student" class="quick-action-btn">
+            ➕ Add New Student
+        </a>
+
+        <a href="{{ url_for('attendance') }}" class="quick-action-btn">
+            📅 Mark Attendance
+        </a>
+
+        <a href="{{ url_for('add_marks') }}" class="quick-action-btn">
+            📝 Enter Student Marks
+        </a>
+
+        <a href="{{ url_for('subjects') }}" class="quick-action-btn">
+            📚 Manage Subjects
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Management Modules -->
+<h2 class="section-title">Management Modules</h2>
+
+<div class="dashboard-menu">
+
+    <a href="{{ url_for('attendance') }}" class="menu-card">
+
+        <div class="module-icon">📅</div>
+
+        <h3>Attendance Management</h3>
+
+        <p>Mark and manage student attendance</p>
+
+        <span>Open Module →</span>
+
+    </a>
+
+    <a href="{{ url_for('attendance_report') }}" class="menu-card">
+
+        <div class="module-icon">📋</div>
+
+        <h3>Attendance Report</h3>
+
+        <p>View student attendance percentages</p>
+
+        <span>Open Module →</span>
+
+    </a>
+
+    <a href="{{ url_for('subjects') }}" class="menu-card">
+
+        <div class="module-icon">📚</div>
+
+        <h3>Subject Management</h3>
+
+        <p>Add and manage subjects</p>
+
+        <span>Open Module →</span>
+
+    </a>
+
+    <a href="{{ url_for('add_marks') }}" class="menu-card">
+
+        <div class="module-icon">📝</div>
+
+        <h3>Add Student Marks</h3>
+
+        <p>Enter student subject-wise marks</p>
+
+        <span>Open Module →</span>
+
+    </a>
+
+    <a href="{{ url_for('marks_report') }}" class="menu-card">
+
+        <div class="module-icon">📊</div>
+
+        <h3>Student Marks Report</h3>
+
+        <p>View marks and percentages</p>
+
+        <span>Open Module →</span>
+
+    </a>
+
+</div>
+
+<!-- Animated Statistics Counter -->
+<script>
+
+document.querySelectorAll(".counter").forEach(counter => {
+
+    const target = Number(counter.dataset.target);
+    const duration = 1000;
+    const startTime = performance.now();
+
+    function animate(currentTime) {
+
+        const progress = Math.min(
+            (currentTime - startTime) / duration, 1
+        );
+
+        counter.textContent = Math.floor(target * progress);
+
+        if (progress < 1) {
+            requestAnimationFrame(animate);
+        } else {
+            counter.textContent = target;
+        }
+    }
+
+    requestAnimationFrame(animate);
+
+});
+
+</script>
+
+
+</div>
+
+        <p>Manage your student records easily.</p>
+
+        <h2>Add New Student</h2>
+
+        <form action="/add" method="POST" id="add-student"></form>
+
+            <input type="text"
+                   name="name"
+                   placeholder="Student Name"
+                   required>
+
+            <input type="text"
+                   name="course"
+                   placeholder="Course"
+                   required>
+
+            <input type="number"
+                   name="semester"
+                   placeholder="Semester (1-8)"
+                   min="1"
+                   max="8"
+                   required>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Email Address">
+
+            <button type="submit">Add Student</button>
+
+        </form>
+        
+
+<!-- Student Search -->
+<div class="search-section">
+
+    <h2>Search Students</h2>
+
+    <form action="/" method="GET" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by student name or ID..."
+            value="{{ search }}"
+        >
+
+        <button type="submit">🔍 Search</button>
+
+        {% if search %}
+            <a href="/" class="clear-search">✖ Clear Search</a>
+        {% endif %}
+
+    </form>
+
+    {% if search %}
+        <p class="search-feedback">
+            Showing results for: <strong>{{ search }}</strong>
+        </p>
+    {% endif %}
+
+</div>
+
+
+
+
+
+        <div class="records-header">
+    <h2>Student Records</h2>
+
+    <span class="records-count">
+        {{ students|length }} Records Found
+    </span>
+</div>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Semester</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+
+{% for student in students %}
+<tr>
+    <td>{{ student.student_id }}</td>
+    <td>
+    <a href="{{ url_for('student_details', student_id=student.student_id) }}">
+        {{ student.name }}
+    </a>
+</td>
+    <td>{{ student.course }}</td>
+    <td>{{ student.semester }}</td>
+    <td>{{ student.email }}</td>
+
+    <td>
+        <a href="{{ url_for('edit_student', student_id=student.student_id) }}">
+            Edit
+        </a>
+
+        
+<form action="{{ url_for('delete_student', student_id=student.student_id) }}"
+      method="POST"
+      onsubmit="return confirm('Are you sure you want to delete this student?');">
+
+    <button type="submit" class="delete-btn">
+        Delete
+    </button>
+
+</form>
+
+    </td>
+</tr>
+{% else %}
+<tr>
+    <td colspan="6">No student records found.</td>
+</tr>
+{% endfor %}
+
+
+        </table>
+
+    </div>
+
+</body>
+</html>

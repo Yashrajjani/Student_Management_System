@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Student Attendance Report</h1>
+
+    <a href="{{ url_for('attendance') }}">Back to Attendance</a>
+    <br><br>
+
+    <table>
+        <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Total Days</th>
+            <th>Present Days</th>
+            <th>Absent Days</th>
+            <th>Attendance Percentage</th>
+        </tr>
+
+        {% for record in records %}
+        <tr>
+            <td>{{ record.student_id }}</td>
+            <td>{{ record.name }}</td>
+            <td>{{ record.total_days }}</td>
+            <td>{{ record.present_days or 0 }}</td>
+            <td>{{ record.absent_days or 0 }}</td>
+            <td>
+                {% if record.total_days > 0 %}
+                    {{ "%.2f"|format((record.present_days or 0) / record.total_days * 100) }}%
+                {% else %}
+                    No attendance
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No student records found.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

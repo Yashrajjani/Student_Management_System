@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Attendance Management</h1>
+
+    <h2>Mark Attendance</h2>
+
+    <form action="/attendance" method="POST">
+
+        <label>Select Student:</label>
+
+        <select name="student_id" required>
+            <option value="">Choose Student</option>
+
+            {% for student in students %}
+            <option value="{{ student.student_id }}">
+                {{ student.name }} (ID: {{ student.student_id }})
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Select Date:</label>
+
+        <input type="date"
+               name="attendance_date"
+               required>
+
+        <br><br>
+
+        <label>Attendance Status:</label>
+
+        <select name="status" required>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Save Attendance</button>
+
+    </form>
+
+    <h2>Attendance Records</h2>
+
+    <table>
+
+        <tr>
+            <th>Student Name</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for record in records %}
+
+        <tr>
+            <td>{{ record.name }}</td>
+            <td>{{ record.attendance_date }}</td>
+            <td>{{ record.status }}</td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="3">No attendance records found.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

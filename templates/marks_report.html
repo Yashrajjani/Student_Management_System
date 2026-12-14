@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Student Marks Report</h1>
+
+    <table>
+        <tr>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Subject</th>
+            <th>Marks Obtained</th>
+            <th>Maximum Marks</th>
+            <th>Percentage</th>
+        </tr>
+
+        {% for record in records %}
+        <tr>
+            <td>{{ record.student_id }}</td>
+            <td>{{ record.name }}</td>
+            <td>{{ record.subject_name }}</td>
+            <td>{{ record.marks_obtained }}</td>
+            <td>{{ record.maximum_marks }}</td>
+            <td>{{ record.percentage }}%</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No marks records found.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+    <a href="{{ url_for('index') }}">Back to Home</a>
+
+</body>
+</html>

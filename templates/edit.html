@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Edit Student Details</h1>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="name"
+                value="{{ student.name }}"
+                placeholder="Student Name"
+                required
+            >
+
+            <input
+                type="text"
+                name="course"
+                value="{{ student.course }}"
+                placeholder="Course"
+                required
+            >
+
+            <input
+                type="number"
+                name="semester"
+                value="{{ student.semester }}"
+                min="1"
+                max="8"
+                required
+            >
+
+            <input
+                type="email"
+                name="email"
+                value="{{ student.email }}"
+                placeholder="Email Address"
+            >
+
+            <button type="submit">Update Student</button>
+
+            <a href="{{ url_for('index') }}">Cancel</a>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
+
+/* Dashboard Design */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 30px;
+    color: #333;
+}
+
+.dashboard {
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.dashboard-header {
+    background-color: #243b55;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.dashboard-header h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+}
+
+.dashboard-header p {
+    margin: 0;
+    color: #e0e7ef;
+}
+
+.dashboard-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.menu-card {
+    display: block;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #243b55;
+    border: 1px solid #e1e5eb;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    background-color: #eef4ff;
+}
+
+.menu-card h3 {
+    margin: 0 0 10px;
+    font-size: 19px;
+}
+
+.menu-card p {
+    margin: 0;
+    color: #666;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .dashboard-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header h1 {
+        font-size: 23px;
+    }
+}
